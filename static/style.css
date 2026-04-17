@@ -59,7 +59,7 @@ tr:nth-child(even) {
 
 /* Hover */
 tr:hover {
-    background-color: #000000;
+    background-color: #e8f4fd;
     transition: 0.3s;
 }
 .actions {
@@ -72,7 +72,7 @@ tr:hover {
     display: inline-block;
     text-decoration: none;
     background-color: #000000; /* Cor escura profissional */
-    color: rgb(255, 255, 255);
+    color: white;
     padding: 10px 25px;
     border-radius: 6px;
     font-weight: 600;
