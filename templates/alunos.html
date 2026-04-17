@@ -8,37 +8,30 @@
      <link rel="stylesheet" href="{{ request.url_for ('static', path='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1> Lista de Alunos </h1>
-        <table>
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Nota</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for a in alunos %}
-                    <tr class="{% if a.nota >= 6 %} aprovado{% else %}reprovado{% endif %}">
-                        <td> {{ a.nome }}</td>
-                        <td> {{a.nota}}</td>
-                        <td>
-                            {% if a.nota >= 6 %}
-                                🟢 Aprovado
-                            {% else %}
-                               🔴 Reprovado
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-    </div>
-    <div class="actions">
-        <a href="/" class="btn-voltar">Voltar para o Início</a>
-    </div>
+<div class="container">
+    <h1>Lista de Alunos</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Nota</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in alunos %}
+            <tr>
+                <td>{{ a.nome }}</td>
+                <td>{{ a.nota }}</td>
+                <td class="{% if a.nota >= 6 %}aprovado{% else %}reprovado{% endif %}">
+                    {% if a.nota >= 6 %} 🟢 Aprovado {% else %} 🔴 Reprovado {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/" class="btn-voltar">Voltar ao Início</a>
+</div>
     
 </body>
 </html>
